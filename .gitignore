@@ -1,0 +1,25 @@
+node_modules/
+dist/
+*.log
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/captures/
+android/.idea/
+android/*.iml
+
+# iOS
+ios/App/Pods/
+ios/App/DerivedData/
+ios/build/
+ios/Packages/
+ios/.swiftpm/
+
+# Binaires
+*.apk
+*.aab
+*.ipa
+*.app
