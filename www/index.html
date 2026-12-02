@@ -1543,41 +1543,92 @@
         };
 
         const copyText = async (text, successMessage) => {
-          try {
-            if (navigator.clipboard && window.isSecureContext) {
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
               await navigator.clipboard.writeText(text);
-            } else {
-              const area = document.createElement('textarea');
-              area.value = text;
-              area.setAttribute('readonly', '');
-              area.style.position = 'fixed';
-              area.style.opacity = '0';
-              document.body.appendChild(area);
-              area.select();
-              document.execCommand('copy');
-              area.remove();
+              toast(successMessage);
+              return;
+            } catch {
+              // Repli ci-dessous si le navigateur refuse le presse-papiers.
             }
+          }
+          try {
+            const area = document.createElement('textarea');
+            area.value = text;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand('copy');
+            area.remove();
             toast(successMessage);
           } catch {
             toast('Copie impossible : sélectionnez le texte manuellement.');
           }
         };
 
+        let resolvingChallenge = null;
+
+        // InfinityFree renvoie parfois son défi JavaScript anti-bot à la place du
+        // JSON quand le cookie __test a expiré. On l'exécute dans une iframe
+        // invisible pour rafraîchir le cookie, puis on rejoue la requête.
+        const solveChallenge = (html) => {
+          if (resolvingChallenge) return resolvingChallenge;
+          resolvingChallenge = new Promise((resolve) => {
+            const frame = document.createElement('iframe');
+            frame.style.display = 'none';
+            frame.setAttribute('aria-hidden', 'true');
+            frame.setAttribute('tabindex', '-1');
+            let done = false;
+            const finish = () => {
+              if (done) return;
+              done = true;
+              frame.remove();
+              resolvingChallenge = null;
+              resolve();
+            };
+            frame.addEventListener('load', () => window.setTimeout(finish, 350));
+            // On garde uniquement l'affectation du cookie : la redirection
+            // ?i=1 renverrait une erreur 400 inutile dans les outils du navigateur.
+            frame.srcdoc = String(html).replace(/location\.href\s*=\s*("[^"]*"|'[^']*');?/g, '');
+            document.body.appendChild(frame);
+            window.setTimeout(finish, 3000);
+          });
+          return resolvingChallenge;
+        };
+
         async function api(payload) {
           const controller = new AbortController();
           const timer = window.setTimeout(() => controller.abort(), 12000);
           try {
-            const response = await fetch(API_URL, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=UTF-8', Accept: 'application/json' },
-              body: JSON.stringify(payload),
-              cache: 'no-store',
-              signal: controller.signal
-            });
-            if (!response.ok) throw new Error('HTTP ' + response.status);
-            const json = await response.json();
-            if (json && json.error) throw new Error(json.error.message || 'Erreur API');
-            return json ? json.data : null;
+            for (let attempt = 0; attempt < 2; attempt += 1) {
+              const response = await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=UTF-8', Accept: 'application/json' },
+                body: JSON.stringify(payload),
+                cache: 'no-store',
+                signal: controller.signal
+              });
+              const text = await response.text();
+              let json = null;
+              try {
+                json = JSON.parse(text);
+              } catch {
+                json = null;
+              }
+              if (json) {
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                if (json.error) throw new Error(json.error.message || 'Erreur API');
+                return json.data;
+              }
+              if (attempt === 0 && /aes\.js|slowAES|__test/.test(text)) {
+                await solveChallenge(text);
+                continue;
+              }
+              throw new Error('Réponse API invalide');
+            }
+            throw new Error('Réponse API invalide');
           } finally {
             window.clearTimeout(timer);
           }
@@ -1856,7 +1907,7 @@
           try {
             state.status = await api({ action: 'status' });
           } catch {
-            state.status = null;
+            // On conserve le dernier statut connu si le rafraîchissement échoue.
           }
           renderStatus();
         }
