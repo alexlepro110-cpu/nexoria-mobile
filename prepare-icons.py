@@ -5,14 +5,14 @@ root = Path(r"C:\Users\Naxoriz\Documents\Nexoria-Mobile")
 res = root / "android" / "app" / "src" / "main" / "res"
 src = Image.open(root / "www" / "icons" / "icon-192.png").convert("RGBA")
 
-# Version adaptative : on garde le N rouge, on rend le fond noir transparent.
+# Version adaptative : on garde l'emblème (N, orbite, halo, étoile) et on rend
+# le fond de la tuile transparent. L'étoile blanche est conservée en plus du rouge.
 fg = src.copy()
 pixels = []
 for r, g, b, a in fg.getdata():
-    if r > 70 and r > g + 25:
-        pixels.append((r, g, b, a))
-    else:
-        pixels.append((r, g, b, 0))
+    is_red = r > 70 and r > g + 25
+    is_white = r > 200 and g > 200 and b > 200
+    pixels.append((r, g, b, a) if is_red or is_white else (r, g, b, 0))
 fg.putdata(pixels)
 
 densities = {
@@ -41,4 +41,12 @@ for folder, (legacy_size, fg_size) in densities.items():
     canvas.paste(mark, ((fg_size - mark.width) // 2, (fg_size - mark.height) // 2))
     canvas.save(target / "ic_launcher_foreground.png")
 
-print("icônes Android générées")
+# Icône iOS : fond plein, logo centré, aucun canal alpha (exigence App Store).
+ios_target = root / "ios" / "App" / "App" / "Assets.xcassets" / "AppIcon.appiconset"
+ios_target.mkdir(parents=True, exist_ok=True)
+ios_icon = Image.new("RGBA", (1024, 1024), (10, 11, 11, 255))
+mark = src.resize((896, 896), Image.Resampling.LANCZOS)
+ios_icon.alpha_composite(mark, (64, 64))
+ios_icon.convert("RGB").save(ios_target / "AppIcon-512@2x.png")
+
+print("icônes Android et iOS générées")
