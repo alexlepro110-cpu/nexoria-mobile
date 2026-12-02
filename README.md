@@ -42,8 +42,16 @@ C:\Users\Naxoriz\Documents\AndroidSdk\platform-tools\adb.exe install -r android\
 
 Le projet Xcode a été généré dans `ios\`. Il ne peut pas être compilé sur Windows.
 
-- Build simulateur_non signé_ : `.github/workflows/ios-simulator.yml` sur `macos-latest`.
-- `.ipa` installable : Codemagic, Bitrise, EAS, Capawesome Cloud ou Mac loué + compte Apple Developer (99 $/an).
+- `.ipa` non signé : `.github/workflows/ios-device-unsigned.yml` sur `macos-latest`.
+  Le workflow est lancé manuellement depuis l’onglet Actions du dépôt
+  (`gh workflow run ios-device-unsigned.yml`), puis l’artefact
+  `Nexoria-iOS-unsigned.ipa` est téléchargé.
+- Le workflow exécute `npx cap sync ios` : `www\` et `capacitor.config.json`
+  doivent donc être à jour et poussés sur `main` avant de le lancer.
+- Le `.ipa` non signé s’installe avec Sideloadly ou AltStore et un Apple ID
+  gratuit (signature valable 7 jours). Pour TestFlight/App Store, il faut un
+  compte Apple Developer payant (99 $/an).
+- Build simulateur non signé : `.github/workflows/ios-simulator.yml`.
 
 ## Limite Bedrock
 
