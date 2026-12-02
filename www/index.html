@@ -4,95 +4,2023 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0A0A0B" />
-    <meta name="description" content="Rejoindre NEXORIA NETWORK depuis Android ou iOS : adresse Java et Bedrock/Geyser." />
-    <title>Nexoria Mobile — NEXORIA NETWORK</title>
+    <meta name="description" content="Launcher mobile NEXORIA NETWORK : rejoindre le serveur Minecraft Java et Bedrock, actualités, modes de jeu, classements et équipe." />
+    <title>NEXORIA NETWORK — Launcher mobile</title>
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png" />
     <link rel="apple-touch-icon" href="./icons/icon-192.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
-      :root { color-scheme: dark; --red:#E11D2E; --bg:#0A0A0B; --card:#16161A; --line:rgba(255,255,255,.1); }
-      * { box-sizing:border-box; }
-      body { margin:0; min-height:100vh; padding:28px 18px calc(28px + env(safe-area-inset-bottom)); background:radial-gradient(circle at 80% 0%,rgba(225,29,46,.22),transparent 40%),var(--bg); color:#fff; font-family:Inter,system-ui,sans-serif; }
-      .wrap { max-width:480px; margin:0 auto; }
-      .brand { display:flex; align-items:center; gap:12px; }
-      .mark { display:grid; place-items:center; width:46px; height:46px; border-radius:10px; background:var(--red); font-family:Rajdhani,sans-serif; font-size:28px; font-weight:700; }
-      .brand h1 { margin:0; font-family:Rajdhani,sans-serif; font-size:26px; letter-spacing:.06em; }
-      .brand p { margin:2px 0 0; color:#a3a3a3; font-size:12px; }
-      .card { margin-top:24px; padding:22px; border:1px solid var(--line); border-radius:14px; background:var(--card); }
-      .label { margin:0 0 10px; color:var(--red); font-size:10px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
-      h2 { margin:0; font-family:Rajdhani,sans-serif; font-size:22px; letter-spacing:.04em; }
-      .lead { margin:10px 0 0; color:#a3a3a3; font-size:13px; line-height:1.6; }
-      .row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px 0; border-bottom:1px solid var(--line); font-size:14px; }
-      .row:last-of-type { border-bottom:0; }
-      .row span:first-child { color:#8a8a8a; }
-      .row strong { color:#fff; font-weight:600; word-break:break-all; text-align:right; }
-      button, a.btn { display:flex; width:100%; align-items:center; justify-content:center; gap:8px; margin-top:10px; padding:14px 16px; border:0; border-radius:8px; background:var(--red); color:#fff; font:inherit; font-weight:700; text-decoration:none; cursor:pointer; }
-      a.btn.secondary, button.secondary { background:transparent; border:1px solid rgba(255,255,255,.18); color:#e5e5e5; font-weight:500; }
-      .hint { margin:12px 0 0; color:#737373; font-size:11px; line-height:1.6; }
-      ol { margin:12px 0 0; padding-left:20px; color:#c9c9c9; font-size:13px; line-height:1.8; }
-      .toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px); padding:10px 16px; border-radius:8px; background:#efefef; color:#0a0a0b; font-size:13px; font-weight:600; opacity:0; pointer-events:none; transition:.2s; }
-      .toast.show { opacity:1; transform:translate(-50%,0); }
-      footer { margin-top:24px; color:#5c5c5c; font-size:11px; text-align:center; }
+      :root {
+        color-scheme: dark;
+        --bg: #0a0a0b;
+        --bg-2: #111113;
+        --card: #16161a;
+        --card-2: #1b1b20;
+        --line: rgba(255, 255, 255, 0.09);
+        --line-strong: rgba(255, 255, 255, 0.17);
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --muted-2: #71717a;
+        --red: #e11d2e;
+        --red-2: #c41426;
+        --green: #34d399;
+        --amber: #fbbf24;
+        --topbar: 60px;
+        --bottom: 64px;
+        --radius: 14px;
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      body {
+        min-height: 100dvh;
+        overflow-x: hidden;
+        background:
+          radial-gradient(circle at 88% -10%, rgba(225, 29, 46, 0.18), transparent 38%),
+          var(--bg);
+      }
+
+      body.drawer-open {
+        overflow: hidden;
+      }
+
+      button,
+      input,
+      textarea {
+        font: inherit;
+      }
+
+      button {
+        color: inherit;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+      }
+
+      .svg-sprite {
+        position: absolute;
+        width: 0;
+        height: 0;
+        overflow: hidden;
+      }
+
+      .icon {
+        width: 20px;
+        height: 20px;
+        flex: 0 0 auto;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .app {
+        min-height: 100dvh;
+      }
+
+      /* ---------- Barre supérieure ---------- */
+      .topbar {
+        position: fixed;
+        top: 0;
+        left: 50%;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: min(100%, 780px);
+        height: calc(var(--topbar) + env(safe-area-inset-top));
+        padding: env(safe-area-inset-top) 14px 0;
+        transform: translateX(-50%);
+        border-bottom: 1px solid var(--line);
+        background: rgba(10, 10, 11, 0.92);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+
+      .icon-btn {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        flex: 0 0 auto;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .icon-btn:hover,
+      .icon-btn:focus-visible {
+        border-color: var(--line);
+        background: var(--bg-2);
+        outline: none;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-width: 0;
+        flex: 1;
+      }
+
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        flex: 0 0 auto;
+        border-radius: 9px;
+        background: var(--red);
+        font-family: Rajdhani, system-ui, sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1;
+        min-width: 0;
+      }
+
+      .brand-text strong {
+        overflow: hidden;
+        font-family: Rajdhani, system-ui, sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .brand-text small {
+        margin-top: 3px;
+        color: var(--red);
+        font-size: 8px;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+      }
+
+      .status-pill {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 30px;
+        padding: 0 10px;
+        flex: 0 0 auto;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--bg-2);
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--muted-2);
+      }
+
+      .status-dot.online {
+        background: var(--green);
+        box-shadow: 0 0 10px rgba(52, 211, 153, 0.8);
+      }
+
+      .status-dot.offline {
+        background: #f43f5e;
+      }
+
+      .status-dot.loading {
+        background: var(--amber);
+        animation: pulse 1.1s ease-in-out infinite;
+      }
+
+      /* ---------- Menu latéral ---------- */
+      .drawer-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        background: rgba(0, 0, 0, 0.68);
+        backdrop-filter: blur(2px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+      }
+
+      .drawer-overlay.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .drawer {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        width: min(86vw, 330px);
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        border-right: 1px solid var(--line);
+        background: linear-gradient(180deg, #17171a 0%, #0e0e10 100%);
+        transform: translateX(-105%);
+        transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .drawer.open {
+        transform: translateX(0);
+      }
+
+      .drawer-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 18px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .drawer-head .brand {
+        flex: 1;
+      }
+
+      .drawer-nav {
+        display: grid;
+        gap: 4px;
+        flex: 1;
+        align-content: start;
+        overflow-y: auto;
+        padding: 14px;
+      }
+
+      .drawer-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 12px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .drawer-link .icon {
+        width: 18px;
+        height: 18px;
+      }
+
+      .drawer-link.active {
+        border-color: rgba(225, 29, 46, 0.28);
+        background: rgba(225, 29, 46, 0.13);
+        color: #fff;
+      }
+
+      .drawer-link:not(.active):hover {
+        background: rgba(255, 255, 255, 0.04);
+        color: #fff;
+      }
+
+      .drawer-foot {
+        display: grid;
+        gap: 8px;
+        padding: 16px 18px;
+        border-top: 1px solid var(--line);
+        color: var(--muted-2);
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .drawer-foot a {
+        color: var(--red);
+        font-weight: 600;
+      }
+
+      /* ---------- Contenu ---------- */
+      .main {
+        width: min(100%, 780px);
+        min-height: 100dvh;
+        margin: 0 auto;
+        padding-top: calc(var(--topbar) + env(safe-area-inset-top));
+        padding-bottom: calc(var(--bottom) + env(safe-area-inset-bottom) + 16px);
+      }
+
+      .page {
+        display: none;
+        padding: 18px 14px 28px;
+      }
+
+      .page.active {
+        display: block;
+        animation: fadeUp 0.22s ease both;
+      }
+
+      .banner {
+        margin: 14px;
+        padding: 12px 14px;
+        border: 1px solid rgba(251, 191, 36, 0.35);
+        border-radius: 10px;
+        background: rgba(120, 53, 15, 0.22);
+        color: #fcd34d;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 22px 18px 18px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background:
+          radial-gradient(ellipse 90% 80% at 90% 0%, rgba(225, 29, 46, 0.28), transparent 65%),
+          linear-gradient(145deg, #19191d 0%, #101012 100%);
+      }
+
+      .hero::before {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+        background-size: 34px 34px;
+        content: "";
+        pointer-events: none;
+      }
+
+      .hero > * {
+        position: relative;
+      }
+
+      .page-hero {
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 16px;
+        padding: 18px 16px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background:
+          radial-gradient(ellipse 90% 120% at 92% -10%, rgba(225, 29, 46, 0.2), transparent 62%),
+          linear-gradient(145deg, #19191d 0%, #101012 100%);
+      }
+
+      .page-hero h1 {
+        margin: 9px 0 5px;
+        font-family: Rajdhani, system-ui, sans-serif;
+        font-size: clamp(1.8rem, 8.5vw, 2.7rem);
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        line-height: 1;
+      }
+
+      .page-hero > p:last-child {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.55;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        margin: 0;
+        padding: 5px 9px;
+        border: 1px solid rgba(225, 29, 46, 0.38);
+        border-radius: 999px;
+        background: rgba(225, 29, 46, 0.08);
+        color: #f29ba3;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .hero h1 {
+        margin: 12px 0 6px;
+        font-family: Rajdhani, system-ui, sans-serif;
+        font-size: clamp(2.1rem, 10.5vw, 3.7rem);
+        font-weight: 700;
+        letter-spacing: 0.015em;
+        line-height: 0.94;
+      }
+
+      .hero h1 span {
+        color: var(--red);
+      }
+
+      .hero .lead {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.55;
+      }
+
+      .status-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        margin-top: 16px;
+        padding: 12px 13px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: rgba(0, 0, 0, 0.25);
+      }
+
+      .status-card .status-dot {
+        margin-top: 4px;
+      }
+
+      .status-card strong {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .status-card small {
+        display: block;
+        margin-top: 2px;
+        color: var(--muted-2);
+        font-size: 10px;
+        line-height: 1.4;
+      }
+
+      .address-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 10px;
+        padding: 11px 12px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: rgba(22, 22, 26, 0.9);
+      }
+
+      .address-card .address-label {
+        display: block;
+        margin-bottom: 3px;
+        color: var(--muted-2);
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .address-card strong {
+        display: block;
+        overflow-wrap: anywhere;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 40px;
+        padding: 9px 13px;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.1;
+        text-align: center;
+        cursor: pointer;
+      }
+
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+
+      .btn-red {
+        background: var(--red);
+        color: #fff;
+      }
+
+      .btn-red:hover {
+        background: #ef2b3d;
+      }
+
+      .btn-ghost {
+        border-color: var(--line-strong);
+        background: transparent;
+        color: var(--text);
+      }
+
+      .btn-ghost:hover {
+        border-color: rgba(225, 29, 46, 0.6);
+      }
+
+      .btn-full {
+        width: 100%;
+        margin-top: 10px;
+      }
+
+      .hint {
+        margin: 10px 0 0;
+        color: var(--muted-2);
+        font-size: 10px;
+        line-height: 1.55;
+      }
+
+      .section {
+        margin-top: 22px;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-family: Rajdhani, system-ui, sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.045em;
+      }
+
+      .section-head a {
+        color: var(--red);
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .quick-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .quick-card {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 13px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--card);
+      }
+
+      .quick-card .icon {
+        color: var(--red);
+      }
+
+      .quick-card strong {
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .quick-card small {
+        color: var(--muted-2);
+        font-size: 10px;
+      }
+
+      .stack {
+        display: grid;
+        gap: 10px;
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--card);
+      }
+
+      .news-card {
+        overflow: hidden;
+      }
+
+      .news-card img {
+        display: block;
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+      }
+
+      .news-body {
+        padding: 13px;
+      }
+
+      .news-meta {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        color: var(--muted-2);
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .news-meta .icon {
+        width: 12px;
+        height: 12px;
+        color: var(--red);
+      }
+
+      .news-card h3 {
+        margin: 6px 0 4px;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.35;
+      }
+
+      .news-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.6;
+      }
+
+      .news-card details {
+        margin-top: 8px;
+      }
+
+      .news-card summary {
+        color: var(--red);
+        font-size: 11px;
+        font-weight: 700;
+        list-style: none;
+        cursor: pointer;
+      }
+
+      .news-card summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .news-card details p {
+        margin-top: 8px;
+        padding-left: 9px;
+        border-left: 2px solid rgba(225, 29, 46, 0.5);
+        color: #d4d4d8;
+        white-space: pre-line;
+      }
+
+      .empty {
+        padding: 18px 14px;
+        border: 1px dashed var(--line-strong);
+        border-radius: 12px;
+        color: var(--muted-2);
+        font-size: 11px;
+        line-height: 1.5;
+        text-align: center;
+      }
+
+      .skeleton {
+        height: 68px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: linear-gradient(90deg, #16161a 25%, #1f1f24 50%, #16161a 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.3s linear infinite;
+      }
+
+      /* ---------- Classements ---------- */
+      .chips {
+        display: flex;
+        gap: 7px;
+        overflow-x: auto;
+        padding: 1px 0 8px;
+        scrollbar-width: none;
+      }
+
+      .chips::-webkit-scrollbar {
+        display: none;
+      }
+
+      .chip {
+        flex: 0 0 auto;
+        padding: 8px 12px;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        background: var(--card);
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .chip.active {
+        border-color: var(--red);
+        background: var(--red);
+        color: #fff;
+      }
+
+      .rank-list {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--card);
+      }
+
+      .rank-row {
+        display: grid;
+        grid-template-columns: 34px minmax(0, 1fr) auto;
+        gap: 10px;
+        align-items: center;
+        padding: 12px 13px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .rank-row:last-child {
+        border-bottom: 0;
+      }
+
+      .rank-badge {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg-2);
+        color: var(--muted);
+        font-family: Rajdhani, system-ui, sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .rank-row:nth-child(1) .rank-badge {
+        border-color: rgba(251, 191, 36, 0.45);
+        background: rgba(251, 191, 36, 0.12);
+        color: var(--amber);
+      }
+
+      .rank-row:nth-child(2) .rank-badge {
+        border-color: rgba(212, 212, 216, 0.35);
+        color: #d4d4d8;
+      }
+
+      .rank-row:nth-child(3) .rank-badge {
+        border-color: rgba(180, 83, 9, 0.45);
+        color: #d97706;
+      }
+
+      .rank-player {
+        overflow: hidden;
+        font-size: 12px;
+        font-weight: 600;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .rank-mode {
+        margin-top: 2px;
+        color: var(--muted-2);
+        font-size: 10px;
+      }
+
+      .rank-points {
+        text-align: right;
+      }
+
+      .rank-points strong {
+        display: block;
+        font-family: Rajdhani, system-ui, sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      .rank-points span {
+        color: var(--muted-2);
+        font-size: 9px;
+      }
+
+      /* ---------- Équipe ---------- */
+      .team-category {
+        margin-top: 18px;
+      }
+
+      .team-category:first-child {
+        margin-top: 0;
+      }
+
+      .team-category-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 9px;
+      }
+
+      .team-category-head .icon {
+        width: 17px;
+        height: 17px;
+      }
+
+      .team-category-head h2 {
+        margin: 0;
+        font-family: Rajdhani, system-ui, sans-serif;
+        font-size: 17px;
+        letter-spacing: 0.04em;
+      }
+
+      .team-category-head span {
+        color: var(--muted-2);
+        font-size: 11px;
+      }
+
+      .team-grid {
+        display: grid;
+        gap: 9px;
+      }
+
+      .team-card {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--card);
+      }
+
+      .team-avatar {
+        display: grid;
+        place-items: center;
+        width: 62px;
+        height: 88px;
+        flex: 0 0 auto;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--bg-2);
+      }
+
+      .team-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        image-rendering: pixelated;
+      }
+
+      .avatar-initial {
+        display: none;
+        color: #fff;
+        font-family: Rajdhani, system-ui, sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .team-avatar.fallback {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--card-2);
+      }
+
+      .team-avatar.fallback .avatar-initial {
+        display: grid;
+      }
+
+      .team-info {
+        min-width: 0;
+      }
+
+      .team-info h3 {
+        margin: 0;
+        overflow: hidden;
+        font-size: 13px;
+        font-weight: 600;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .team-role {
+        margin: 2px 0 0;
+        color: var(--red);
+        font-size: 10px;
+        font-weight: 600;
+      }
+
+      .team-desc {
+        margin: 5px 0 0;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.5;
+      }
+
+      /* ---------- Support ---------- */
+      .form {
+        display: grid;
+        gap: 10px;
+        padding: 14px;
+      }
+
+      .field label {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 600;
+      }
+
+      .field input,
+      .field textarea {
+        width: 100%;
+        padding: 11px 12px;
+        border: 1px solid var(--line-strong);
+        border-radius: 9px;
+        outline: none;
+        background: var(--bg-2);
+        color: var(--text);
+        font-size: 12px;
+      }
+
+      .field input:focus,
+      .field textarea:focus {
+        border-color: var(--red);
+        box-shadow: 0 0 0 2px rgba(225, 29, 46, 0.14);
+      }
+
+      .field textarea {
+        min-height: 108px;
+        resize: vertical;
+      }
+
+      .form-row {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .faq-list {
+        display: grid;
+        gap: 8px;
+      }
+
+      .faq-item {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--card);
+      }
+
+      .faq-item summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 13px;
+        font-size: 12px;
+        font-weight: 600;
+        list-style: none;
+        cursor: pointer;
+      }
+
+      .faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-item summary .icon {
+        width: 15px;
+        height: 15px;
+        flex: 0 0 auto;
+        color: var(--muted-2);
+        transition: transform 0.18s ease;
+      }
+
+      .faq-item[open] summary .icon {
+        transform: rotate(180deg);
+      }
+
+      .faq-item p {
+        margin: 0;
+        padding: 0 13px 13px;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.65;
+      }
+
+      /* ---------- Footer et nav basse ---------- */
+      .app-footer {
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        color: var(--muted-2);
+        font-size: 10px;
+        line-height: 1.6;
+        text-align: center;
+      }
+
+      .app-footer a {
+        color: var(--red);
+        font-weight: 600;
+      }
+
+      .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 50%;
+        z-index: 30;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        width: min(100%, 780px);
+        height: calc(var(--bottom) + env(safe-area-inset-bottom));
+        padding-bottom: env(safe-area-inset-bottom);
+        transform: translateX(-50%);
+        border-top: 1px solid var(--line);
+        background: rgba(10, 10, 11, 0.95);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+
+      .bottom-nav a,
+      .bottom-nav button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        border: 0;
+        background: transparent;
+        color: var(--muted-2);
+        font-size: 9px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .bottom-nav .icon {
+        width: 20px;
+        height: 20px;
+      }
+
+      .bottom-nav a.active {
+        color: var(--red);
+      }
+
+      .bottom-nav a:hover,
+      .bottom-nav button:hover {
+        color: var(--text);
+      }
+
+      .toast {
+        position: fixed;
+        bottom: calc(var(--bottom) + 16px + env(safe-area-inset-bottom));
+        left: 50%;
+        z-index: 80;
+        max-width: calc(100vw - 32px);
+        padding: 10px 15px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 9px;
+        background: #efefef;
+        color: #0a0a0b;
+        font-size: 12px;
+        font-weight: 600;
+        text-align: center;
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(-50%, 16px);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      @keyframes pulse {
+        50% {
+          opacity: 0.35;
+        }
+      }
+
+      @keyframes shimmer {
+        to {
+          background-position: -200% 0;
+        }
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(5px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (min-width: 720px) {
+        .page {
+          padding-right: 22px;
+          padding-left: 22px;
+        }
+
+        .quick-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+
+        .team-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 340px) {
+        .status-pill span:last-child {
+          display: none;
+        }
+
+        .status-pill {
+          padding: 0 8px;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
     </style>
   </head>
   <body>
-    <div class="wrap">
-      <div class="brand">
-        <div class="mark">N</div>
-        <div>
-          <h1>NEXORIA NETWORK</h1>
-          <p>Mobile · Java &amp; Bedrock</p>
+    <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z" /></symbol>
+      <symbol id="i-news" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5" /></symbol>
+      <symbol id="i-swords" viewBox="0 0 24 24"><path d="M4 4h4l10 10M20 20l-4-4M4 20l6-6M14 4h4v4M20 4l-7 7M4 14v4h4" /></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0V4ZM8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 12v5M8 21h8M9 17h6" /></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
+      <symbol id="i-life" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" /><path d="m5.7 5.7 3.9 3.9M14.4 14.4l3.9 3.9M18.3 5.7l-3.9 3.9M9.6 14.4l-3.9 3.9" /></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" /></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2" /><rect x="3" y="13" width="18" height="7" rx="2" /><path d="M7 7.5h.01M7 16.5h.01" /></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" /><path d="M10 18h4" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5" /></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z" /></symbol>
+      <symbol id="i-crown" viewBox="0 0 24 24"><path d="m3 7 4 4 5-7 5 7 4-4-2 11H5L3 7Z" /></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /></symbol>
+      <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7Z" /><path d="M22 2 11 13" /></symbol>
+    </svg>
+
+    <div class="app">
+      <header class="topbar">
+        <button class="icon-btn" id="menu-open" type="button" aria-label="Ouvrir le menu" aria-controls="drawer" aria-expanded="false">
+          <svg class="icon"><use href="#i-menu" /></svg>
+        </button>
+        <a class="brand" href="#accueil" data-link="accueil" aria-label="NEXORIA NETWORK — Accueil">
+          <span class="brand-mark">N</span>
+          <span class="brand-text"><strong>NEXORIA</strong><small>NETWORK</small></span>
+        </a>
+        <button class="status-pill" id="status-pill" type="button" title="Actualiser le statut du serveur">
+          <span class="status-dot loading" id="status-dot"></span>
+          <span id="status-label">Statut…</span>
+        </button>
+      </header>
+
+      <div class="drawer-overlay" id="drawer-overlay"></div>
+      <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Menu principal" inert>
+        <div class="drawer-head">
+          <span class="brand">
+            <span class="brand-mark">N</span>
+            <span class="brand-text"><strong>NEXORIA</strong><small>NETWORK</small></span>
+          </span>
+          <button class="icon-btn" id="menu-close" type="button" aria-label="Fermer le menu">
+            <svg class="icon"><use href="#i-close" /></svg>
+          </button>
         </div>
-      </div>
+        <nav class="drawer-nav">
+          <a class="drawer-link" href="#accueil" data-link="accueil"><svg class="icon"><use href="#i-play" /></svg>Jouer</a>
+          <a class="drawer-link" href="#actualites" data-link="actualites"><svg class="icon"><use href="#i-news" /></svg>Actualités</a>
+          <a class="drawer-link" href="#modes" data-link="modes"><svg class="icon"><use href="#i-swords" /></svg>Modes de jeu</a>
+          <a class="drawer-link" href="#classements" data-link="classements"><svg class="icon"><use href="#i-trophy" /></svg>Classements</a>
+          <a class="drawer-link" href="#equipe" data-link="equipe"><svg class="icon"><use href="#i-users" /></svg>Équipe</a>
+          <a class="drawer-link" href="#support" data-link="support"><svg class="icon"><use href="#i-life" /></svg>Support</a>
+        </nav>
+        <div class="drawer-foot">
+          <span>Nexoria Launcher mobile · v1.0</span>
+          <a href="https://nexoria-network.page.gd/" target="_blank" rel="noopener">Ouvrir le site officiel <svg class="icon" style="width:12px;height:12px;vertical-align:-2px"><use href="#i-external" /></svg></a>
+        </div>
+      </aside>
 
-      <section class="card">
-        <p class="label">Connexion</p>
-        <h2>Rejoindre le serveur</h2>
-        <p class="lead">Le serveur utilise GeyserMC : les joueurs Bedrock et Java se retrouvent sur le même monde.</p>
-        <div class="row"><span>Adresse</span><strong>Nexoria-network.aternos.me</strong></div>
-        <div class="row"><span>Port Java</span><strong>34027</strong></div>
-        <div class="row"><span>Port Bedrock</span><strong>34027</strong></div>
-        <button id="copy-bedrock">Copier l’adresse Bedrock</button>
-        <a class="btn" href="minecraft://">Ouvrir Minecraft Bedrock</a>
-        <a class="btn secondary" href="/#launcher">Launcher Windows / Mac / Linux</a>
-        <p class="hint">Sur Bedrock : Multijoueur → Ajouter un serveur → saisissez l’adresse et le port. Le bouton « Ouvrir » dépend de votre appareil.</p>
-      </section>
+      <main class="main" id="main">
+        <div class="banner" id="data-banner" hidden></div>
 
-      <section class="card">
-        <p class="label">Installation</p>
-        <h2>Ajouter à l’écran d’accueil</h2>
-        <ol>
-          <li><strong>Android :</strong> menu Chrome ⋮ → « Ajouter à l’écran d’accueil ».</li>
-          <li><strong>iOS :</strong> bouton Partager de Safari → « Sur l’écran d’accueil ».</li>
-        </ol>
-        <p class="hint">La page reste accessible hors connexion après installation.</p>
-      </section>
+        <!-- Accueil -->
+        <section class="page" data-page="accueil">
+          <div class="hero">
+            <p class="eyebrow">Serveur Minecraft francophone</p>
+            <h1>NEXORIA <span>NETWORK</span></h1>
+            <p class="lead" id="slogan">Un serveur. Plusieurs univers. Une communauté.</p>
 
-      <footer>NEXORIA NETWORK · Serveur Minecraft non affilié à Mojang AB.</footer>
+            <div class="status-card">
+              <span class="status-dot loading" id="hero-status-dot"></span>
+              <div>
+                <strong id="hero-status-label">Vérification du serveur…</strong>
+                <small id="hero-status-note">Le statut est mis à jour par l’équipe.</small>
+              </div>
+            </div>
+
+            <div class="address-card">
+              <div>
+                <span class="address-label">Adresse Java</span>
+                <strong id="java-address">Nexoria-network.aternos.me:34027</strong>
+              </div>
+              <button class="btn btn-red" id="copy-java" type="button">
+                <svg class="icon" style="width:15px;height:15px"><use href="#i-copy" /></svg>Copier
+              </button>
+            </div>
+
+            <div class="address-card">
+              <div>
+                <span class="address-label">Bedrock / Geyser</span>
+                <strong id="bedrock-address">Nexoria-network.aternos.me:34027</strong>
+              </div>
+              <button class="btn btn-ghost" id="copy-bedrock" type="button">
+                <svg class="icon" style="width:15px;height:15px"><use href="#i-copy" /></svg>Copier
+              </button>
+            </div>
+
+            <a class="btn btn-red btn-full" id="open-bedrock" href="minecraft://">
+              <svg class="icon"><use href="#i-phone" /></svg>Ouvrir Minecraft Bedrock
+            </a>
+            <p class="hint">Sur Bedrock : Multijoueur → Ajouter un serveur → collez l’adresse et le port. Le bouton dépend de votre appareil.</p>
+          </div>
+
+          <section class="section">
+            <div class="section-head">
+              <h2>Accès rapide</h2>
+            </div>
+            <div class="quick-grid">
+              <a class="quick-card" href="#actualites" data-link="actualites">
+                <svg class="icon"><use href="#i-news" /></svg>
+                <strong>Actualités</strong>
+                <small>Annonces et événements</small>
+              </a>
+              <a class="quick-card" href="#classements" data-link="classements">
+                <svg class="icon"><use href="#i-trophy" /></svg>
+                <strong>Classements</strong>
+                <small>Les meilleurs joueurs</small>
+              </a>
+              <a class="quick-card" href="#equipe" data-link="equipe">
+                <svg class="icon"><use href="#i-users" /></svg>
+                <strong>Équipe</strong>
+                <small>Le staff du serveur</small>
+              </a>
+              <a class="quick-card" href="#support" data-link="support">
+                <svg class="icon"><use href="#i-life" /></svg>
+                <strong>Support</strong>
+                <small>FAQ et contact</small>
+              </a>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-head">
+              <h2>Dernières actualités</h2>
+              <a href="#actualites" data-link="actualites">Tout voir</a>
+            </div>
+            <div class="stack" id="home-news">
+              <div class="skeleton"></div>
+              <div class="skeleton"></div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-head">
+              <h2>Top classement</h2>
+              <a href="#classements" data-link="classements">Tout voir</a>
+            </div>
+            <div class="stack" id="home-rankings">
+              <div class="skeleton"></div>
+              <div class="skeleton"></div>
+            </div>
+          </section>
+
+          <footer class="app-footer">
+            <p>NEXORIA NETWORK · Serveur Minecraft non affilié à Mojang AB.</p>
+            <p><a href="https://nexoria-network.page.gd/#launcher" target="_blank" rel="noopener">Télécharger le launcher PC</a> · <a href="https://nexoria-network.page.gd/console" target="_blank" rel="noopener">Guide consoles</a></p>
+          </footer>
+        </section>
+
+        <!-- Actualités -->
+        <section class="page" data-page="actualites">
+          <div class="page-hero">
+            <p class="eyebrow">Le serveur</p>
+            <h1>Actualités</h1>
+            <p>Annonces, nouveautés et événements du NEXORIA NETWORK.</p>
+          </div>
+          <div class="stack" id="news-list">
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+          </div>
+        </section>
+
+        <!-- Modes de jeu -->
+        <section class="page" data-page="modes">
+          <div class="page-hero">
+            <p class="eyebrow">Univers</p>
+            <h1>Modes de jeu</h1>
+            <p>Chaque mode a ses règles, son rythme et ses stratégies.</p>
+          </div>
+          <div class="stack" id="modes-list">
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+            <div class="skeleton"></div>
+          </div>
+        </section>
+
+        <!-- Classements -->
+        <section class="page" data-page="classements">
+          <div class="page-hero">
+            <p class="eyebrow">Compétition</p>
+            <h1>Classements</h1>
+            <p>Les meilleurs joueurs du serveur, mis à jour par l’équipe.</p>
+          </div>
+          <div class="chips" id="ranking-filters"></div>
+          <div class="rank-list" id="rankings-list">
+            <div class="skeleton" style="border:0;border-radius:0"></div>
+            <div class="skeleton" style="border:0;border-radius:0"></div>
+          </div>
+        </section>
+
+        <!-- Équipe -->
+        <section class="page" data-page="equipe">
+          <div class="page-hero">
+            <p class="eyebrow">Le staff</p>
+            <h1>L’équipe</h1>
+            <p>Les personnes qui font vivre le NEXORIA NETWORK au quotidien.</p>
+          </div>
+          <div id="team-list">
+            <div class="skeleton"></div>
+          </div>
+        </section>
+
+        <!-- Support -->
+        <section class="page" data-page="support">
+          <div class="page-hero">
+            <p class="eyebrow">Aide</p>
+            <h1>Support</h1>
+            <p>Une question, un problème ou une candidature ? Écrivez à l’équipe.</p>
+          </div>
+
+          <section class="section" style="margin-top:0">
+            <div class="section-head"><h2>Demande d’assistance</h2></div>
+            <form class="card form" id="support-form">
+              <div class="form-row">
+                <div class="field">
+                  <label for="support-pseudo">Pseudonyme Minecraft *</label>
+                  <input id="support-pseudo" name="pseudo" autocomplete="nickname" required placeholder="Votre pseudo" />
+                </div>
+                <div class="field">
+                  <label for="support-email">E-mail *</label>
+                  <input id="support-email" name="email" type="email" autocomplete="email" required placeholder="vous@exemple.fr" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="support-subject">Objet *</label>
+                <input id="support-subject" name="subject" required placeholder="Problème, question, candidature…" />
+              </div>
+              <div class="field">
+                <label for="support-message">Message *</label>
+                <textarea id="support-message" name="message" required placeholder="Décrivez votre demande…"></textarea>
+              </div>
+              <button class="btn btn-red btn-full" type="submit">
+                <svg class="icon" style="width:16px;height:16px"><use href="#i-send" /></svg>Envoyer la demande
+              </button>
+            </form>
+          </section>
+
+          <section class="section">
+            <div class="section-head"><h2>Foire aux questions</h2></div>
+            <div class="faq-list" id="faq-list">
+              <div class="skeleton"></div>
+              <div class="skeleton"></div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="card" style="padding:14px">
+              <div style="display:flex;gap:10px;align-items:flex-start">
+                <svg class="icon" style="color:var(--red);width:17px;height:17px;margin-top:2px"><use href="#i-info" /></svg>
+                <p style="margin:0;color:var(--muted);font-size:11px;line-height:1.6">Pour rejoindre le serveur, copiez l’adresse depuis l’accueil puis ajoutez-la dans Minecraft (Multijoueur → Ajouter un serveur). Le port est déjà inclus.</p>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Navigation rapide">
+        <a href="#accueil" data-link="accueil"><svg class="icon"><use href="#i-play" /></svg><span>Jouer</span></a>
+        <a href="#actualites" data-link="actualites"><svg class="icon"><use href="#i-news" /></svg><span>Actus</span></a>
+        <a href="#classements" data-link="classements"><svg class="icon"><use href="#i-trophy" /></svg><span>Classement</span></a>
+        <a href="#equipe" data-link="equipe"><svg class="icon"><use href="#i-users" /></svg><span>Équipe</span></a>
+        <button id="menu-bottom" type="button"><svg class="icon"><use href="#i-menu" /></svg><span>Menu</span></button>
+      </nav>
     </div>
+
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
     <script>
-      const toast = document.getElementById('toast');
-      const show = (message) => {
-        toast.textContent = message;
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2000);
-      };
-      document.getElementById('copy-bedrock').addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText('Nexoria-network.aternos.me:34027');
-          show('Adresse Bedrock copiée !');
-        } catch {
-          show('Copie impossible : sélectionnez le texte manuellement.');
+      (() => {
+        'use strict';
+
+        const API_URL = /^https?:$/.test(location.protocol) && /(^|\.)nexoria-network\.page\.gd$/.test(location.hostname)
+          ? '/api/api.php'
+          : 'https://nexoria-network.page.gd/api/api.php';
+
+        const FALLBACK = {
+          address: 'Nexoria-network.aternos.me',
+          port: '34027',
+          slogan: 'Un serveur. Plusieurs univers. Une communauté.'
+        };
+
+        const ROUTES = {
+          accueil: 'Jouer',
+          actualites: 'Actualités',
+          modes: 'Modes de jeu',
+          classements: 'Classements',
+          equipe: 'Équipe',
+          support: 'Support'
+        };
+
+        const TEAM_CATEGORIES = [
+          { key: 'proprietaire', label: 'Propriétaire', icon: 'i-crown', color: '#fbbf24' },
+          { key: 'administrateur', label: 'Administrateurs', icon: 'i-shield-check', color: '#e11d2e' },
+          { key: 'moderateur', label: 'Modérateurs', icon: 'i-shield', color: '#38bdf8' },
+          { key: 'staff', label: 'Membres du staff', icon: 'i-users', color: '#d4d4d8' }
+        ];
+
+        const state = {
+          settings: null,
+          status: null,
+          news: [],
+          modes: [],
+          rankings: [],
+          team: [],
+          faq: [],
+          rankingMode: 'Global',
+          apiError: false
+        };
+
+        const $ = (selector, root = document) => root.querySelector(selector);
+        const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+        const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[char]));
+
+        const safeUrl = (value) => {
+          const url = String(value ?? '').trim();
+          return /^https?:\/\//i.test(url) ? url : '';
+        };
+
+        const dateFr = (value) => {
+          if (!value) return '';
+          const text = String(value);
+          const date = new Date(text.length <= 10 ? text + 'T00:00:00' : text);
+          return Number.isNaN(date.getTime())
+            ? text
+            : date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+        };
+
+        const initialOf = (value) => (String(value ?? '').trim().charAt(0) || '?').toUpperCase();
+
+        const toast = (message) => {
+          const element = $('#toast');
+          if (!element) return;
+          element.textContent = message;
+          element.classList.add('show');
+          window.clearTimeout(toast.timer);
+          toast.timer = window.setTimeout(() => element.classList.remove('show'), 2400);
+        };
+
+        const copyText = async (text, successMessage) => {
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(text);
+            } else {
+              const area = document.createElement('textarea');
+              area.value = text;
+              area.setAttribute('readonly', '');
+              area.style.position = 'fixed';
+              area.style.opacity = '0';
+              document.body.appendChild(area);
+              area.select();
+              document.execCommand('copy');
+              area.remove();
+            }
+            toast(successMessage);
+          } catch {
+            toast('Copie impossible : sélectionnez le texte manuellement.');
+          }
+        };
+
+        async function api(payload) {
+          const controller = new AbortController();
+          const timer = window.setTimeout(() => controller.abort(), 12000);
+          try {
+            const response = await fetch(API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=UTF-8', Accept: 'application/json' },
+              body: JSON.stringify(payload),
+              cache: 'no-store',
+              signal: controller.signal
+            });
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const json = await response.json();
+            if (json && json.error) throw new Error(json.error.message || 'Erreur API');
+            return json ? json.data : null;
+          } finally {
+            window.clearTimeout(timer);
+          }
         }
-      });
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      }
+
+        function serverParts() {
+          const settings = state.settings || {};
+          const address = String(settings.server_address || FALLBACK.address).trim();
+          const port = String(settings.server_port || FALLBACK.port).trim();
+          return {
+            address,
+            port,
+            full: address.includes(':') ? address : address + ':' + port
+          };
+        }
+
+        function renderStatus() {
+          const status = state.status;
+          const known = status && typeof status.online === 'boolean';
+          const online = Boolean(status && status.online);
+          const label = !known ? 'Statut…' : online ? 'En ligne' : 'Hors ligne';
+          const dotClass = 'status-dot ' + (!known ? 'loading' : online ? 'online' : 'offline');
+
+          const dot = $('#status-dot');
+          const labelElement = $('#status-label');
+          if (dot) dot.className = dotClass;
+          if (labelElement) labelElement.textContent = label;
+
+          const heroDot = $('#hero-status-dot');
+          const heroLabel = $('#hero-status-label');
+          const heroNote = $('#hero-status-note');
+          if (heroDot) heroDot.className = 'status-dot ' + (!known ? 'loading' : online ? 'online' : 'offline');
+          if (heroLabel) heroLabel.textContent = !known ? 'Vérification du serveur…' : online ? 'Serveur en ligne' : 'Serveur hors ligne';
+          if (heroNote) {
+            const note = status && status.motd ? String(status.motd) : '';
+            const updated = status && status.updated_at ? 'Mis à jour le ' + dateFr(status.updated_at) : '';
+            heroNote.textContent = note || (known ? (online ? 'Vous pouvez rejoindre le serveur.' : 'Le serveur est actuellement arrêté.') : 'Le statut est mis à jour par l’équipe.');
+            if (updated && !note) heroNote.textContent += ' · ' + updated;
+          }
+        }
+
+        function renderServer() {
+          const parts = serverParts();
+          const java = $('#java-address');
+          const bedrock = $('#bedrock-address');
+          if (java) java.textContent = parts.full;
+          if (bedrock) bedrock.textContent = parts.full;
+          const slogan = $('#slogan');
+          if (slogan) slogan.textContent = (state.settings && state.settings.slogan) || FALLBACK.slogan;
+        }
+
+        function newsCard(post) {
+          const image = safeUrl(post.image_url);
+          const content = String(post.content || '').trim();
+          const icon = post.is_event ? 'i-sparkles' : 'i-news';
+          return '<article class="card news-card">' +
+            (image ? '<img src="' + esc(image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" />' : '') +
+            '<div class="news-body">' +
+              '<div class="news-meta"><svg class="icon"><use href="#' + icon + '" /></svg>' +
+                '<span>' + esc(post.is_event && post.event_date ? 'Le ' + dateFr(post.event_date) : dateFr(post.post_date)) + '</span>' +
+                (post.type ? '<span>— ' + esc(post.type) + '</span>' : '') +
+              '</div>' +
+              '<h3>' + esc(post.title || 'Actualité') + '</h3>' +
+              '<p>' + esc(post.excerpt || '') + '</p>' +
+              (content ? '<details><summary>Lire la suite</summary><p>' + esc(content) + '</p></details>' : '') +
+            '</div>' +
+          '</article>';
+        }
+
+        function renderHomeNews() {
+          const container = $('#home-news');
+          if (!container) return;
+          const posts = state.news.slice(0, 3);
+          container.innerHTML = posts.length
+            ? posts.map(newsCard).join('')
+            : '<div class="empty">Aucune actualité pour le moment.</div>';
+        }
+
+        function renderNews() {
+          const container = $('#news-list');
+          if (!container) return;
+          if (!state.news.length) {
+            container.innerHTML = '<div class="empty">Aucune actualité pour le moment.</div>';
+            return;
+          }
+          const events = state.news.filter((post) => post.is_event);
+          const rest = state.news.filter((post) => !post.is_event);
+          let html = '';
+          if (events.length) {
+            html += '<div class="section-head" style="margin-bottom:0"><h2>Événements à venir</h2></div>';
+            html += '<div class="stack">' + events.map(newsCard).join('') + '</div>';
+          }
+          html += '<div class="section-head" style="margin-top:' + (events.length ? '18px' : '0') + ';margin-bottom:0"><h2>Toutes les actualités</h2></div>';
+          html += '<div class="stack">' + (rest.length ? rest.map(newsCard).join('') : '<div class="empty">Aucune autre actualité.</div>') + '</div>';
+          container.innerHTML = html;
+        }
+
+        function renderModes() {
+          const container = $('#modes-list');
+          if (!container) return;
+          if (!state.modes.length) {
+            container.innerHTML = '<div class="empty">Les modes de jeu seront bientôt présentés ici.</div>';
+            return;
+          }
+          container.innerHTML = state.modes.map((mode) => {
+            const image = safeUrl(mode.image_url);
+            const accent = /^#[0-9a-f]{3,8}$/i.test(String(mode.accent || '')) ? mode.accent : '#e11d2e';
+            return '<article class="card" style="overflow:hidden">' +
+              (image
+                ? '<img src="' + esc(image) + '" alt="' + esc(mode.name) + '" loading="lazy" style="display:block;width:100%;height:150px;object-fit:cover" />'
+                : '<div style="display:grid;place-items:center;height:132px;background:radial-gradient(circle at 80% 20%,' + esc(accent) + '55,transparent 60%),#111113;border-bottom:1px solid var(--line)"><span style="font-family:Rajdhani,sans-serif;font-size:24px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">' + esc(mode.name) + '</span></div>') +
+              '<div style="padding:14px">' +
+                '<div style="width:34px;height:4px;border-radius:999px;background:' + esc(accent) + ';margin-bottom:9px"></div>' +
+                '<h3 style="margin:0;font-family:Rajdhani,sans-serif;font-size:20px;letter-spacing:.04em">' + esc(mode.name) + '</h3>' +
+                '<p style="margin:3px 0 0;color:var(--red);font-size:11px;font-weight:600">' + esc(mode.short_desc || '') + '</p>' +
+                '<p style="margin:8px 0 0;color:var(--muted);font-size:11px;line-height:1.65;white-space:pre-line">' + esc(mode.long_desc || '') + '</p>' +
+              '</div>' +
+            '</article>';
+          }).join('');
+        }
+
+        function rankingRows(rows) {
+          if (!rows.length) return '<div class="empty">Aucun classement pour ce mode.</div>';
+          return rows.map((row, index) => (
+            '<div class="rank-row">' +
+              '<span class="rank-badge">' + (index + 1) + '</span>' +
+              '<div style="min-width:0"><div class="rank-player">' + esc(row.player_name || 'Joueur') + '</div><div class="rank-mode">' + esc(row.game_mode || 'Global') + '</div></div>' +
+              '<div class="rank-points"><strong>' + esc(row.points ?? 0) + '</strong><span>' + esc(row.wins ?? 0) + ' victoire' + (Number(row.wins) > 1 ? 's' : '') + '</span></div>' +
+            '</div>'
+          )).join('');
+        }
+
+        function filteredRankings() {
+          return state.rankingMode === 'Global'
+            ? state.rankings
+            : state.rankings.filter((row) => row.game_mode === state.rankingMode);
+        }
+
+        function renderRankings() {
+          const filters = $('#ranking-filters');
+          const list = $('#rankings-list');
+          if (!filters || !list) return;
+
+          const modes = ['Global', ...new Set(state.rankings.map((row) => row.game_mode).filter(Boolean))];
+          filters.innerHTML = modes.map((mode) => (
+            '<button class="chip' + (mode === state.rankingMode ? ' active' : '') + '" type="button" data-ranking-mode="' + esc(mode) + '">' + esc(mode) + '</button>'
+          )).join('');
+
+          const rows = filteredRankings();
+          list.innerHTML = rankingRows(rows);
+        }
+
+        function teamCard(member) {
+          const image = safeUrl(member.image_url);
+          const initial = initialOf(member.player_name);
+          return '<article class="team-card">' +
+            '<div class="team-avatar' + (image ? '' : ' fallback') + '">' +
+              (image ? '<img src="' + esc(image) + '" alt="Rendu du skin de ' + esc(member.player_name) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add(\'fallback\');this.remove();" />' : '') +
+              '<span class="avatar-initial">' + esc(initial) + '</span>' +
+            '</div>' +
+            '<div class="team-info">' +
+              '<h3>' + esc(member.player_name || 'Membre') + '</h3>' +
+              '<p class="team-role">' + esc(member.role || 'Staff') + '</p>' +
+              (member.description ? '<p class="team-desc">' + esc(member.description) + '</p>' : '') +
+            '</div>' +
+          '</article>';
+        }
+
+        function renderTeam() {
+          const container = $('#team-list');
+          if (!container) return;
+          if (!state.team.length) {
+            container.innerHTML = '<div class="empty">La présentation de l’équipe sera complétée prochainement.</div>';
+            return;
+          }
+          let html = '';
+          TEAM_CATEGORIES.forEach((category) => {
+            const members = state.team.filter((member) => member.category === category.key);
+            if (!members.length) return;
+            html += '<section class="team-category">' +
+              '<div class="team-category-head" style="color:' + esc(category.color) + '">' +
+                '<svg class="icon"><use href="#' + category.icon + '" /></svg>' +
+                '<h2 style="color:var(--text)">' + esc(category.label) + '</h2>' +
+                '<span style="color:var(--muted-2)">(' + members.length + ')</span>' +
+              '</div>' +
+              '<div class="team-grid">' + members.map(teamCard).join('') + '</div>' +
+            '</section>';
+          });
+          container.innerHTML = html || '<div class="empty">La présentation de l’équipe sera complétée prochainement.</div>';
+        }
+
+        function renderFaq() {
+          const container = $('#faq-list');
+          if (!container) return;
+          if (!state.faq.length) {
+            container.innerHTML = '<div class="empty">Aucune question pour le moment.</div>';
+            return;
+          }
+          container.innerHTML = state.faq.map((item) => (
+            '<details class="faq-item">' +
+              '<summary>' + esc(item.question || 'Question') + '<svg class="icon"><use href="#i-chevron" /></svg></summary>' +
+              '<p>' + esc(item.answer || '') + '</p>' +
+            '</details>'
+          )).join('');
+        }
+
+        function renderHomeRankings() {
+          const container = $('#home-rankings');
+          if (!container) return;
+          const rows = state.rankings.slice(0, 3);
+          container.innerHTML = rows.length
+            ? '<div class="rank-list">' + rankingRows(rows) + '</div>'
+            : '<div class="empty">Les classements seront bientôt disponibles.</div>';
+        }
+
+        function renderBanner() {
+          const banner = $('#data-banner');
+          if (!banner) return;
+          if (!state.apiError) {
+            banner.hidden = true;
+            return;
+          }
+          banner.hidden = false;
+          banner.textContent = 'Connexion aux données du site impossible. L’adresse du serveur reste utilisable ci-dessous.';
+        }
+
+        function renderAll() {
+          renderServer();
+          renderStatus();
+          renderHomeNews();
+          renderNews();
+          renderModes();
+          renderRankings();
+          renderTeam();
+          renderFaq();
+          renderHomeRankings();
+          renderBanner();
+        }
+
+        function setLoading() {
+          const homeNews = $('#home-news');
+          const homeRankings = $('#home-rankings');
+          if (homeNews) homeNews.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>';
+          if (homeRankings) homeRankings.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div>';
+        }
+
+        async function loadData() {
+          setLoading();
+          try {
+            const [status, settings, modes, news, rankings, team, faq] = await Promise.all([
+              api({ action: 'status' }).catch(() => null),
+              api({ action: 'select', table: 'site_settings', filters: [{ column: 'id', value: 1 }], single: true }).catch(() => null),
+              api({ action: 'select', table: 'game_modes', filters: [{ column: 'is_visible', value: true }], order: { column: 'sort_order', ascending: true } }).catch(() => []),
+              api({ action: 'select', table: 'news_posts', filters: [{ column: 'is_visible', value: true }], order: { column: 'post_date', ascending: false }, limit: 30 }).catch(() => []),
+              api({ action: 'select', table: 'rankings', order: { column: 'points', ascending: false }, limit: 100 }).catch(() => []),
+              api({ action: 'select', table: 'team_members', filters: [{ column: 'is_visible', value: true }], order: { column: 'sort_order', ascending: true } }).catch(() => []),
+              api({ action: 'select', table: 'faq_items', filters: [{ column: 'is_visible', value: true }], order: { column: 'sort_order', ascending: true } }).catch(() => [])
+            ]);
+
+            state.status = status;
+            state.settings = settings;
+            state.news = Array.isArray(news) ? news : [];
+            state.modes = Array.isArray(modes) ? modes : [];
+            state.rankings = Array.isArray(rankings) ? rankings : [];
+            state.team = Array.isArray(team) ? team : [];
+            state.faq = Array.isArray(faq) ? faq : [];
+            state.apiError = !settings && !state.news.length && !state.modes.length && !state.rankings.length && !state.team.length && !state.faq.length;
+            renderAll();
+          } catch {
+            state.apiError = true;
+            renderAll();
+          }
+        }
+
+        async function refreshStatus() {
+          try {
+            state.status = await api({ action: 'status' });
+          } catch {
+            state.status = null;
+          }
+          renderStatus();
+        }
+
+        function routeFromHash() {
+          const value = location.hash.replace(/^#\/?/, '');
+          return Object.prototype.hasOwnProperty.call(ROUTES, value) ? value : 'accueil';
+        }
+
+        function setRoute(route, updateHash) {
+          const next = Object.prototype.hasOwnProperty.call(ROUTES, route) ? route : 'accueil';
+          if (updateHash && location.hash !== '#' + next) {
+            location.hash = next;
+            return;
+          }
+          $$('.page').forEach((page) => page.classList.toggle('active', page.dataset.page === next));
+          $$('[data-link]').forEach((link) => {
+            const current = link.dataset.link === next;
+            link.classList.toggle('active', current);
+            if (current) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
+          });
+          document.title = ROUTES[next] + ' — NEXORIA NETWORK';
+          closeDrawer();
+          window.scrollTo(0, 0);
+        }
+
+        function openDrawer() {
+          const drawer = $('#drawer');
+          const overlay = $('#drawer-overlay');
+          const button = $('#menu-open');
+          if (!drawer || !overlay) return;
+          drawer.classList.add('open');
+          drawer.inert = false;
+          drawer.setAttribute('aria-hidden', 'false');
+          overlay.classList.add('open');
+          document.body.classList.add('drawer-open');
+          if (button) button.setAttribute('aria-expanded', 'true');
+          const close = $('#menu-close');
+          if (close) window.setTimeout(() => close.focus(), 30);
+        }
+
+        function closeDrawer() {
+          const drawer = $('#drawer');
+          const overlay = $('#drawer-overlay');
+          const button = $('#menu-open');
+          if (!drawer || !overlay) return;
+          const hadFocus = drawer.contains(document.activeElement);
+          drawer.classList.remove('open');
+          drawer.inert = true;
+          drawer.setAttribute('aria-hidden', 'true');
+          overlay.classList.remove('open');
+          document.body.classList.remove('drawer-open');
+          if (button) button.setAttribute('aria-expanded', 'false');
+          if (hadFocus && button) button.focus();
+        }
+
+        function bindEvents() {
+          const menuOpen = $('#menu-open');
+          const menuClose = $('#menu-close');
+          const menuBottom = $('#menu-bottom');
+          const overlay = $('#drawer-overlay');
+          if (menuOpen) menuOpen.addEventListener('click', openDrawer);
+          if (menuClose) menuClose.addEventListener('click', closeDrawer);
+          if (menuBottom) menuBottom.addEventListener('click', openDrawer);
+          if (overlay) overlay.addEventListener('click', closeDrawer);
+
+          $$('.drawer [data-link]').forEach((link) => {
+            link.addEventListener('click', () => closeDrawer());
+          });
+
+          document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') closeDrawer();
+          });
+
+          window.addEventListener('hashchange', () => setRoute(routeFromHash(), false));
+
+          const statusButton = $('#status-pill');
+          if (statusButton) {
+            statusButton.addEventListener('click', async () => {
+              const dot = $('#status-dot');
+              if (dot) dot.className = 'status-dot loading';
+              await refreshStatus();
+            });
+          }
+
+          const copyJava = $('#copy-java');
+          if (copyJava) {
+            copyJava.addEventListener('click', () => {
+              const parts = serverParts();
+              copyText(parts.full, 'Adresse Java copiée !');
+            });
+          }
+
+          const copyBedrock = $('#copy-bedrock');
+          if (copyBedrock) {
+            copyBedrock.addEventListener('click', () => {
+              const parts = serverParts();
+              copyText(parts.full, 'Adresse Bedrock copiée !');
+            });
+          }
+
+          const openBedrock = $('#open-bedrock');
+          if (openBedrock) {
+            openBedrock.addEventListener('click', () => {
+              window.setTimeout(() => toast('Si Minecraft ne s’ouvre pas, lancez-le puis ajoutez le serveur.'), 900);
+            });
+          }
+
+          const filters = $('#ranking-filters');
+          if (filters) {
+            filters.addEventListener('click', (event) => {
+              const button = event.target.closest('[data-ranking-mode]');
+              if (!button) return;
+              state.rankingMode = button.getAttribute('data-ranking-mode') || 'Global';
+              renderRankings();
+            });
+          }
+
+          const form = $('#support-form');
+          if (form) {
+            form.addEventListener('submit', async (event) => {
+              event.preventDefault();
+              const data = new FormData(form);
+              const values = {
+                pseudo: String(data.get('pseudo') || '').trim(),
+                email: String(data.get('email') || '').trim(),
+                subject: String(data.get('subject') || '').trim(),
+                message: String(data.get('message') || '').trim()
+              };
+              if (!values.pseudo || !values.email || !values.subject || !values.message) {
+                toast('Remplissez tous les champs obligatoires.');
+                return;
+              }
+              const submit = form.querySelector('button[type="submit"]');
+              if (submit) {
+                submit.disabled = true;
+                submit.textContent = 'Envoi…';
+              }
+              try {
+                await api({ action: 'insert', table: 'support_messages', values });
+                form.reset();
+                toast('Message envoyé à l’équipe !');
+              } catch {
+                toast('Envoi impossible. Réessayez ou contactez l’équipe en jeu.');
+              } finally {
+                if (submit) {
+                  submit.disabled = false;
+                  submit.innerHTML = '<svg class="icon" style="width:16px;height:16px"><use href="#i-send" /></svg>Envoyer la demande';
+                }
+              }
+            });
+          }
+        }
+
+        bindEvents();
+        setRoute(routeFromHash(), false);
+        loadData();
+        window.setInterval(() => refreshStatus(), 60000);
+
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
+        }
+      })();
     </script>
   </body>
 </html>

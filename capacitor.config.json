@@ -1,5 +1,10 @@
 {
   "appId": "com.nexoria.network.mobile",
   "appName": "Nexoria",
-  "webDir": "www"
+  "webDir": "www",
+  "server": {
+    "url": "https://nexoria-network.page.gd/launcher/",
+    "errorPath": "index.html",
+    "cleartext": false
+  }
 }

@@ -2,6 +2,11 @@
 
 Application Capacitor qui encapsule la page `https://nexoria-network.page.gd/launcher/`.
 
+L’application charge directement la page hébergée (`server.url` dans
+`capacitor.config.json`) pour rester à jour et afficher les actualités, modes,
+classements et l’équipe depuis l’API du site. Le dossier `www/` sert de secours
+local si la page distante est indisponible.
+
 ## Android
 
 Le SDK Android est installé dans `C:\Users\Naxoriz\Documents\AndroidSdk` et référencé par `android/local.properties`.
@@ -18,6 +23,13 @@ APK généré :
 
 ```
 android\app\build\outputs\apk\debug\app-debug.apk
+```
+
+Copier l’APK vers les artefacts du launcher :
+
+```powershell
+Copy-Item android\app\build\outputs\apk\debug\app-debug.apk `
+  C:\Users\Naxoriz\Documents\Nexoria-Launcher\release\Nexoria-Launcher-Android.apk -Force
 ```
 
 Installation sur un téléphone :
