@@ -3,7 +3,7 @@ from PIL import Image, ImageDraw
 
 root = Path(r"C:\Users\Naxoriz\Documents\Nexoria-Mobile")
 res = root / "android" / "app" / "src" / "main" / "res"
-src = Image.open(root / "www" / "icons" / "icon-192.png").convert("RGBA")
+src = Image.open(root / "www" / "icons" / "icon-512.png").convert("RGBA")
 
 # Version adaptative : on garde l'emblème (N, orbite, halo, étoile) et on rend
 # le fond de la tuile transparent. L'étoile blanche est conservée en plus du rouge.
@@ -45,8 +45,8 @@ for folder, (legacy_size, fg_size) in densities.items():
 ios_target = root / "ios" / "App" / "App" / "Assets.xcassets" / "AppIcon.appiconset"
 ios_target.mkdir(parents=True, exist_ok=True)
 ios_icon = Image.new("RGBA", (1024, 1024), (10, 11, 11, 255))
-mark = src.resize((896, 896), Image.Resampling.LANCZOS)
-ios_icon.alpha_composite(mark, (64, 64))
+mark = src.resize((1024, 1024), Image.Resampling.LANCZOS)
+ios_icon.alpha_composite(mark)
 ios_icon.convert("RGB").save(ios_target / "AppIcon-512@2x.png")
 
 print("icônes Android et iOS générées")
